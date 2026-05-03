@@ -1,0 +1,31 @@
+[pool]
+name = "Quanta Pool"
+fee_percent = 1.0              # 1% total fee (0.75% ops, 0.25% ecosystem)
+payout_threshold_microunits = 1_000_000  # 1 QUA minimum payout
+payout_interval_blocks = 10    # Pay every 10 blocks
+pplns_window = 1000            # Last N shares for PPLNS
+
+[node]
+api_url = "http://127.0.0.1:3000"
+rpc_url = "http://127.0.0.1:7782"
+network = "testnet"
+
+[stratum]
+listen_addr = "0.0.0.0:3333"
+max_connections = 10000
+job_ttl_seconds = 30           # 30s TTL to prevent state_root invalidation
+initial_pool_difficulty = 4096
+
+[vardiff]
+target_shares_per_minute = 10
+min_difficulty = 256
+max_difficulty = 4294967295
+adjustment_interval_seconds = 30
+
+[wallet]
+pool_wallet_file = "pool_wallet.qua"
+# Password via env: QUANTA_POOL_WALLET_PASSWORD
+
+[api]
+listen_addr = "0.0.0.0:8080"
+enable_cors = true
